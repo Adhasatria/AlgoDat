@@ -2,11 +2,11 @@
 
 package LindkedList;
 
-class Node{
+public class Node{
     String value;
     Node next = null;
 
-    
+    Node(){};
 
     Node(String value){
         this.value = value;
