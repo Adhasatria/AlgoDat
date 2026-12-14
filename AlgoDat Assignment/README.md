@@ -17,6 +17,14 @@ AlgoDat Assignment/
 ├── Queue/
 │   ├── Main.java
 │   └── Queue.java
+├── Sorting/
+│    ├──BubbleSort.java
+│    ├──InsertionSort.java
+│    ├──MergeSort.java
+│    ├──QuickSort.java
+│    ├──README.md
+│    ├──SelectionSort.java
+│    └──ShellSort.java
 ├── Stack/
 │   ├── InfixToPostfix.java
 │   ├── Main.java
