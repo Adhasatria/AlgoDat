@@ -1,4 +1,6 @@
-package Queue;
+package examples.queue;
+
+import Queue.Queue;
 
 public class Main {
     public static void main(String[] args) {

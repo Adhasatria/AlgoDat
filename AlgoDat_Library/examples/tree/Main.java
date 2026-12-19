@@ -1,4 +1,6 @@
-package Tree;
+package examples.tree;
+
+import Tree.BinarySearchTree;
 
 public class Main {
     public static void main(String[] args) {

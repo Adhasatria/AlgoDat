@@ -1,6 +1,6 @@
 package Graph;
 
-import LindkedList.Linkedlist;
+import LinkedList.Linkedlist;
 import Queue.Queue;
 
 public class NeighborList extends Linkedlist {

@@ -2,7 +2,7 @@
 
 package Stack;
 
-import LindkedList.Linkedlist;
+import LinkedList.Linkedlist;
 
 public class Stack extends Linkedlist {
     public void push(String value) {

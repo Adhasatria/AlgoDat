@@ -1,6 +1,6 @@
 
 
-package LindkedList;
+package LinkedList;
 
 public class Node{
     String value;

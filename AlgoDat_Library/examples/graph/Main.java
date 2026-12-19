@@ -1,4 +1,6 @@
-package Graph;
+package examples.graph;
+
+import Graph.Graph;
 
 public class Main {
     public static void main(String[] args) {

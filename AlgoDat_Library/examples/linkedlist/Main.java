@@ -1,7 +1,4 @@
-
-
-package LindkedList;
-
+package examples.linkedlist;
 
 public class Main {
     public static void main(String[] args) {
@@ -25,8 +22,5 @@ public class Main {
         band.insertValue("Moody Blues");
 
         band.display();
-
-
-        
     }
 }

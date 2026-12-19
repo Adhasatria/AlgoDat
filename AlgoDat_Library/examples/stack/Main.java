@@ -1,6 +1,6 @@
+package examples.stack;
 
-package Stack;
-
+import Stack.InfixToPostfix;
 import java.util.Scanner;
 
 public class Main {

@@ -1,6 +1,6 @@
 
 
-package LindkedList;
+package LinkedList;
 
 abstract public class Linkedlist {
     private  Node head = null;

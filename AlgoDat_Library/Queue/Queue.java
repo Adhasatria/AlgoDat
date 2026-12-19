@@ -2,7 +2,7 @@
 
 package Queue;
 
-import LindkedList.Linkedlist;
+import LinkedList.Linkedlist;
 
 public class Queue extends Linkedlist {
     public void enqueue(String value) {
