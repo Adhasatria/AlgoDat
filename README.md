@@ -8,5 +8,5 @@ This repository contains notes, practice exercises, and coursework assignments f
 
 ```text
 AlgoDat/
-├── AlgoDat Assignment/   # Practical assignments and programming tasks
+├── AlgoDat_Library/   # Practical assignments and programming tasks
 └── AlgoDat notes/        # Lecture notes, core concepts, and topic summaries
