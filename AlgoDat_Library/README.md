@@ -12,6 +12,7 @@ AlgoDat_Library/
 ├── Tree/
 ├── Graph/
 ├── Sorting/
+├── bin/
 └── examples/
     ├── linkedlist/
     ├── queue/
