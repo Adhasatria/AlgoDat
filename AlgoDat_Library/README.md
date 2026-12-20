@@ -92,25 +92,52 @@ javac LinkedList\*.java Queue\*.java Stack\*.java Tree\*.java Graph\*.java Sorti
 
 ### Create a JAR
 
+To build a JAR from the source files:
+
 ```powershell
 mkdir bin
 javac -d bin LinkedList\*.java Queue\*.java Stack\*.java Tree\*.java Graph\*.java Sorting\*.java
 jar --create --file algodat.jar -C bin .
 ```
 
-Add the JAR to the classpath of a Java project that uses the library:
+### Use the supplied JAR
+
+The repository includes `AlgoDat_Library.jar`. Use it as a dependency in your Java application; the JAR is a library and does not run by itself.
+
+1. Create a `lib` folder in your Java project and copy `AlgoDat_Library.jar` into it.
+2. Import the library class you want to use. For example, create `Main.java`:
+
+```java
+import Queue.Queue;
+
+public class Main {
+    public static void main(String[] args) {
+        Queue queue = new Queue();
+        queue.enqueue("First");
+        queue.enqueue("Second");
+
+        System.out.println(queue.dequeue()); // First
+    }
+}
+```
+
+3. Compile your application with the JAR on the classpath. Run these commands from your project directory:
+
+On Windows (PowerShell or Command Prompt):
 
 ```powershell
-javac -cp algodat.jar <JavaFile.java>
-java -cp ".;algodat.jar" <MainClass>
+javac -cp "lib\AlgoDat_Library.jar" Main.java
+java -cp ".;lib\AlgoDat_Library.jar" Main
 ```
 
-On Linux or macOS, use `:` as the classpath separator:
+On Linux or macOS, use `:` instead of `;` as the classpath separator:
 
 ```bash
-javac -cp algodat.jar <JavaFile.java>
-java -cp ".:algodat.jar" <MainClass>
+javac -cp "lib/AlgoDat_Library.jar" Main.java
+java -cp ".:lib/AlgoDat_Library.jar" Main
 ```
+
+For a class declared in a package, include its package path when launching it. For example, if `Main.java` declares `package app;`, run `java -cp ".;lib\AlgoDat_Library.jar" app.Main` on Windows.
 
 ## Library API
 
