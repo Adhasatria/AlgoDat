@@ -10,7 +10,7 @@ Dokumentasi API implementasi library AlgoDat.
 | `Queue` | `Queue` |
 | `Stack` | `Stack`, `InfixToPostfix` |
 | `Tree` | `BinarySearchTree`, `TreeNode` |
-| `Graph` | `Graph`, `NeighborList`, `VertexNode` |
+| `Graph` | `Graph`, `NeighborList`, `VertexNode`, `Edge` |
 | `Sorting` | `BubbleSort`, `SelectionSort`, `InsertionSort`, `MergeSort`, `ShellSort`, `QuickSort` |
 
 ## `LinkedList.Linkedlist`
@@ -122,11 +122,14 @@ public class Graph
 | Signature | Perilaku |
 |---|---|
 | `public void addVertex(String vertex)` | Menambah atau mengabaikan vertex duplikat |
-| `public void addEdge(String from, String to)` | Menambah edge undirected |
+| `public void addEdge(String from, String to)` | Menambah edge undirected dengan bobot default `1` |
+| `public void addEdge(String from, String to, int weight)` | Menambah atau memperbarui edge undirected berbobot |
 | `public void removeEdge(String from, String to)` | Menghapus referensi edge dua arah |
 | `public void removeVertex(String vertex)` | Menghapus vertex dan referensi pada seluruh neighbor |
 | `public void bfs(String start)` | Menjalankan BFS dengan `Queue` |
 | `public void dfs(String start)` | Menjalankan DFS dengan `Stack` |
+| `public void prim(String start)` | Menjalankan MST dengan algoritma Prim |
+| `public void kruskal()` | Menjalankan MST dengan algoritma Kruskal (Union-Find) |
 | `public void printGraph()` | Menulis adjacency list |
 
 Vertex traversal tidak ditemukan ditangani melalui pesan pada `System.out`; method tidak melempar exception.

@@ -29,7 +29,7 @@ Each folder is a separate Java package.
 | `Queue` | Linked-list-based FIFO queue |
 | `Stack` | LIFO stack and infix-to-postfix conversion |
 | `Tree` | Binary search tree |
-| `Graph` | Undirected adjacency list, BFS, and DFS |
+| `Graph` | Undirected adjacency list, BFS, DFS, Prim, and Kruskal |
 | `Sorting` | Bubble, selection, insertion, merge, shell, and quick sort |
 
 ## Implementation Overview
@@ -211,11 +211,14 @@ Package: `Graph`
 | Member | Type | Description |
 |---|---|---|
 | `addVertex(String)` | `void` | Adds a unique vertex |
-| `addEdge(String, String)` | `void` | Adds an undirected edge |
+| `addEdge(String, String)` | `void` | Adds an undirected edge (default weight `1`) |
+| `addEdge(String, String, int)` | `void` | Adds or updates a weighted undirected edge |
 | `removeEdge(String, String)` | `void` | Removes an edge |
 | `removeVertex(String)` | `void` | Removes a vertex and all neighbor references |
 | `bfs(String)` | `void` | Runs breadth-first search |
 | `dfs(String)` | `void` | Runs depth-first search |
+| `prim(String)` | `void` | Runs Prim's minimum spanning tree algorithm |
+| `kruskal()` | `void` | Runs Kruskal's minimum spanning tree algorithm |
 | `printGraph()` | `void` | Writes the adjacency list |
 
 ### Sorting
