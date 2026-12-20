@@ -1,8 +1,8 @@
 # AlgoDat Library
 
-Library implementasi struktur data dan algoritma dalam Java untuk tugas Algoritma & Struktur Data.
+Java implementations of data structures and algorithms for the Algorithms and Data Structures course.
 
-## Struktur Library
+## Library Structure
 
 ```text
 AlgoDat_Library/
@@ -20,46 +20,45 @@ AlgoDat_Library/
     └── graph/
 ```
 
-Setiap folder merupakan package Java tersendiri.
+Each folder is a separate Java package.
 
-| Package | Implementasi |
+| Package | Implementations |
 |---|---|
-| `LinkedList` | Singly linked list dan node |
-| `Queue` | FIFO queue berbasis linked list |
-| `Stack` | LIFO stack dan konversi infix ke postfix |
-| `Tree` | Binary Search Tree |
-| `Graph` | Undirected adjacency list, BFS, dan DFS |
-| `Sorting` | Bubble, Selection, Insertion, Merge, Shell, dan Quick Sort |
+| `LinkedList` | Singly linked list and nodes |
+| `Queue` | Linked-list-based FIFO queue |
+| `Stack` | LIFO stack and infix-to-postfix conversion |
+| `Tree` | Binary search tree |
+| `Graph` | Undirected adjacency list, BFS, and DFS |
+| `Sorting` | Bubble, selection, insertion, merge, shell, and quick sort |
 
-## Rancangan Implementasi
+## Implementation Overview
 
-- `LinkedList.Linkedlist` menyimpan referensi `head` dan `tail`.
-- `Queue.Queue` mewarisi `Linkedlist` dan menggunakan operasi head/tail untuk FIFO.
-- `Stack.Stack` mewarisi `Linkedlist` dan menggunakan operasi tail untuk LIFO.
-- `Stack.InfixToPostfix` menggunakan `Stack` untuk memproses operator dan tanda kurung.
-- `Graph.Graph` menyimpan vertex dalam linked list dan neighbor dalam `NeighborList`.
-- `Graph` menggunakan `Queue.Queue` untuk BFS dan `Stack.Stack` untuk DFS.
-- `Tree.BinarySearchTree` menyimpan node rekursif pada `TreeNode`.
-- Semua sorting menerima `int[]` dan mengubah array secara in-place, kecuali mekanisme temporary array pada Merge Sort.
+- `LinkedList.Linkedlist` stores `head` and `tail` references.
+- `Queue.Queue` extends `Linkedlist` and provides FIFO behavior.
+- `Stack.Stack` extends `Linkedlist` and provides LIFO behavior.
+- `Stack.InfixToPostfix` uses `Stack` to process operators and parentheses.
+- `Graph.Graph` stores vertices in a linked list and neighbors in `NeighborList`.
+- `Graph` uses `Queue.Queue` for BFS and `Stack.Stack` for DFS.
+- `Tree.BinarySearchTree` stores recursive nodes in `TreeNode`.
+- All sorting methods accept `int[]` and modify the array in place, except merge sort uses a temporary array internally.
 
-## Prasyarat
+## Prerequisites
 
 - Java Development Kit (JDK)
-- Terminal atau command prompt
-- Folder library dijalankan sebagai source dari directory root project
+- A terminal or command prompt
 
-Periksa instalasi JDK:
+Check the JDK installation:
 
 ```powershell
 java -version
 javac -version
 ```
 
-## Penggunaan Library
+## Using the Library
 
-Library digunakan dengan mengimpor package Java dari project yang membuka kelas library sebagai source folder.
+Import the Java package into a project that includes the library classes as source files.
 
-Aturan package berikut harus dipenuhi:
+Use these package-qualified class names:
 
 ```text
 LinkedList.Linkedlist
@@ -68,12 +67,12 @@ Stack.Stack
 Stack.InfixToPostfix
 Tree.BinarySearchTree
 Graph.Graph
-Sorting.<NamaSort>
+Sorting.<SortName>
 ```
 
-Jalankan semua perintah kompilasi dan eksekusi dari folder root yang memuat paket `LinkedList`, `Queue`, `Stack`, `Tree`, `Graph`, dan `Sorting`.
+Run compilation and execution commands from the directory that contains the `LinkedList`, `Queue`, `Stack`, `Tree`, `Graph`, and `Sorting` packages.
 
-### Kompilasi Library
+### Compile the Library
 
 ```powershell
 javac LinkedList\*.java
@@ -84,13 +83,13 @@ javac Graph\*.java
 javac Sorting\*.java
 ```
 
-Kompilasi seluruh library sekaligus:
+Compile the entire library in one command:
 
 ```powershell
 javac LinkedList\*.java Queue\*.java Stack\*.java Tree\*.java Graph\*.java Sorting\*.java
 ```
 
-### Pembuatan JAR
+### Create a JAR
 
 ```powershell
 mkdir bin
@@ -98,104 +97,104 @@ javac -d bin LinkedList\*.java Queue\*.java Stack\*.java Tree\*.java Graph\*.jav
 jar --create --file algodat.jar -C bin .
 ```
 
-JAR dapat dimasukkan ke classpath project Java yang menggunakan library.
+Add the JAR to the classpath of a Java project that uses the library:
 
 ```powershell
-javac -cp algodat.jar <NamaFile.java>
-java -cp ".;algodat.jar" <NamaClass>
+javac -cp algodat.jar <JavaFile.java>
+java -cp ".;algodat.jar" <MainClass>
 ```
 
-Pada Linux/macOS, pemisah classpath menggunakan `:`:
+On Linux or macOS, use `:` as the classpath separator:
 
 ```bash
-javac -cp algodat.jar <NamaFile.java>
-java -cp ".:algodat.jar" <NamaClass>
+javac -cp algodat.jar <JavaFile.java>
+java -cp ".:algodat.jar" <MainClass>
 ```
 
-## API Library
+## Library API
 
 ### Linked List
 
 Package: `LinkedList`
 
-| Anggota | Bentuk | Keterangan |
+| Member | Type | Description |
 |---|---|---|
-| `Linkedlist` | `abstract class` | Penyimpan node head dan tail |
-| `insertValue(String)` | `void` | Menambah nilai di tail |
-| `isEmpty()` | `boolean` | Mengecek state kosong |
-| `display()` | `void` | Menulis daftar ke output |
-| `getFirstValue()` | `protected String` | Mengambil nilai head |
-| `removeFirstValue()` | `protected String` | Menghapus nilai head |
-| `getLastValue()` | `protected String` | Mengambil nilai tail |
-| `removeLastValue()` | `protected String` | Menghapus nilai tail |
+| `Linkedlist` | `abstract class` | Stores the head and tail nodes |
+| `insertValue(String)` | `void` | Adds a value at the tail |
+| `isEmpty()` | `boolean` | Checks whether the list is empty |
+| `display()` | `void` | Writes the list to standard output |
+| `getFirstValue()` | `protected String` | Gets the head value |
+| `removeFirstValue()` | `protected String` | Removes the head value |
+| `getLastValue()` | `protected String` | Gets the tail value |
+| `removeLastValue()` | `protected String` | Removes the tail value |
 
-`Car` dan `Band` merupakan kelas contoh yang mengoverride `getJenis()` dan berada di package `examples.linkedlist`.
+`Car` and `Band` are example classes that override `getJenis()` in the `examples.linkedlist` package.
 
 ### Queue
 
 Package: `Queue`
 
-| Anggota | Bentuk | Keterangan |
+| Member | Type | Description |
 |---|---|---|
-| `enqueue(String)` | `void` | Menambah elemen ke belakang queue |
-| `dequeue()` | `String` | Menghapus elemen depan |
-| `peek()` | `String` | Membaca elemen depan |
-| `isEmpty()` | `boolean` | Mengecek queue kosong |
+| `enqueue(String)` | `void` | Adds an element to the back |
+| `dequeue()` | `String` | Removes and returns the front element |
+| `peek()` | `String` | Returns the front element |
+| `isEmpty()` | `boolean` | Checks whether the queue is empty |
 
-`dequeue()` dan `peek()` melempar `IllegalStateException` jika queue kosong.
+`dequeue()` and `peek()` throw `IllegalStateException` when the queue is empty.
 
 ### Stack
 
 Package: `Stack`
 
-| Anggota | Bentuk | Keterangan |
+| Member | Type | Description |
 |---|---|---|
-| `push(String)` | `void` | Menambah elemen ke atas stack |
-| `pop()` | `String` | Menghapus elemen atas |
-| `peek()` | `String` | Membaca elemen atas |
-| `isEmpty()` | `boolean` | Mengecek stack kosong |
+| `push(String)` | `void` | Adds an element to the top |
+| `pop()` | `String` | Removes and returns the top element |
+| `peek()` | `String` | Returns the top element |
+| `isEmpty()` | `boolean` | Checks whether the stack is empty |
 
-`pop()` dan `peek()` melempar `IllegalStateException` jika stack kosong.
+`pop()` and `peek()` throw `IllegalStateException` when the stack is empty.
 
 ### Infix to Postfix
 
 Package: `Stack`
 
-| Anggota | Bentuk | Keterangan |
+| Member | Type | Description |
 |---|---|---|
-| `convert(String)` | `public static String` | Mengubah infix menjadi postfix |
+| `convert(String)` | `public static String` | Converts infix notation to postfix notation |
 
-Character operand yang didukung adalah huruf, angka, dan underscore. Operator yang didukung adalah `+`, `-`, `*`, `/`, `%`, dan `^`. Metode melempar `IllegalArgumentException` untuk ekspresi kosong, tidak lengkap, karakter tidak dikenal, dan tanda kurung tidak berpasangan.
+Supported operands are letters, digits, and underscores. Supported operators are `+`, `-`, `*`, `/`, `%`, and `^`. The method throws `IllegalArgumentException` for empty or incomplete expressions, unknown characters, and unmatched parentheses.
 
 ### Binary Search Tree
 
 Package: `Tree`
 
-| Anggota | Bentuk | Keterangan |
+| Member | Type | Description |
 |---|---|---|
-| `insert(int)` | `void` | Menambah nilai; duplikat diabaikan |
-| `inOrderTraversal()` | `List<Integer>` | Traversal kiri-node-kanan |
-| `postOrderTraversal()` | `List<Integer>` | Traversal kiri-kanan-node |
+| `insert(int)` | `void` | Adds a value; duplicate values are ignored |
+| `inOrderTraversal()` | `List<Integer>` | Left-node-right traversal |
+| `postOrderTraversal()` | `List<Integer>` | Left-right-node traversal |
 
 ### Graph
 
 Package: `Graph`
 
-| Anggota | Bentuk | Keterangan |
+| Member | Type | Description |
 |---|---|---|
-| `addVertex(String)` | `void` | Menambah vertex unik |
-| `addEdge(String, String)` | `void` | Menambah edge undirected |
-| `removeEdge(String, String)` | `void` | Menghapus edge |
-| `removeVertex(String)` | `void` | Menghapus vertex dan referensi neighbor |
-| `bfs(String)` | `void` | Menjalankan Breadth-First Search |
-| `dfs(String)` | `void` | Menjalankan Depth-First Search |
-| `printGraph()` | `void` | Menulis adjacency list |
+| `addVertex(String)` | `void` | Adds a unique vertex |
+| `addEdge(String, String)` | `void` | Adds an undirected edge |
+| `removeEdge(String, String)` | `void` | Removes an edge |
+| `removeVertex(String)` | `void` | Removes a vertex and all neighbor references |
+| `bfs(String)` | `void` | Runs breadth-first search |
+| `dfs(String)` | `void` | Runs depth-first search |
+| `printGraph()` | `void` | Writes the adjacency list |
 
 ### Sorting
 
 Package: `Sorting`
 
-| Kelas | Method |
+| Class | Method |
 |---|---|
 | `BubbleSort` | `bubbleSort(int[])` |
 | `SelectionSort` | `selectionSort(int[])` |
@@ -204,27 +203,27 @@ Package: `Sorting`
 | `ShellSort` | `shellSort(int[])` |
 | `QuickSort` | `quickSort(int[])` |
 
-Semua method bersifat `public static` dan mengubah array yang diterima.
+All methods are `public static` and modify the provided array.
 
-Detail kompleksitas dan karakteristik tersedia di [Sorting/README.md](Sorting/README.md).
+For complexity and algorithm characteristics, see [Sorting/README.md](Sorting/README.md).
 
-## Pengujian Library
+## Library Testing
 
-Library belum menggunakan framework JUnit. Pengujian dilakukan melalui class `Main` pada setiap modul dan perbandingan output yang dihasilkan.
+The library does not currently use a JUnit test framework. Testing is performed through the `Main` classes in each module and by comparing their output.
 
-Kompilasi seluruh source:
+Compile all source files:
 
 ```powershell
 javac LinkedList\*.java Queue\*.java Stack\*.java Tree\*.java Graph\*.java Sorting\*.java
 ```
 
-| Modul | Skenario Pengujian | Hasil yang Diverifikasi |
+| Module | Test Scenario | Verified Result |
 |---|---|---|
-| Queue | dequeue pada queue berisi dan kosong | FIFO serta `IllegalStateException` |
-| Stack | pop pada stack berisi dan kosong | LIFO serta `IllegalStateException` |
-| InfixToPostfix | precedence, kurung, invalid, serta right-associative | Postfix atau `IllegalArgumentException` |
-| Tree | insert duplikat, in-order, post-order | Nilai unik dan urutan traversal |
-| Graph | add/remove, BFS, DFS | Vertex dan edge yang tersimpan serta urutan traversal |
-| Sorting | array acak, duplikat, terurut, terbalik, kosong | Nilai array terurut menaik |
+| Queue | Dequeue a populated and empty queue | FIFO behavior and `IllegalStateException` |
+| Stack | Pop a populated and empty stack | LIFO behavior and `IllegalStateException` |
+| InfixToPostfix | Precedence, parentheses, invalid input, and right associativity | Postfix output or `IllegalArgumentException` |
+| Tree | Duplicate insertions, in-order, and post-order traversal | Unique values and traversal order |
+| Graph | Add/remove operations, BFS, and DFS | Stored vertices and edges and traversal order |
+| Sorting | Random, duplicate, sorted, reverse-sorted, and empty arrays | Array sorted in ascending order |
 
-API lengkap tersedia di [API.md](API.md).
+The complete API is available in [API.md](API.md).
